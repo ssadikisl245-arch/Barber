@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLUB BARBER A/W | Premium Grooming</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#D4AF37', // Classic Gold
+                            600: '#B8860B',
+                        },
+                        dark: {
+                            900: '#0a0a0a',
+                            800: '#171717',
+                            700: '#262626',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for animations and specific luxury touches */
+        body { background-color: #0a0a0a; color: #f5f5f5; }
+        .glass-effect { background: rgba(23, 23, 23, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); border-color: #D4AF37; box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.2); }
+        .modal-enter { animation: fadeIn 0.3s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen relative">
+
+    <header class="fixed w-full top-0 z-40 glass-effect">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-scissors text-gold-500 text-2xl"></i>
+                    <span class="font-serif text-2xl font-bold tracking-wider text-white">CLUB BARBER <span class="text-gold-500">A/W</span></span>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-300 hover:text-gold-500 transition font-medium">Inicio</a>
+                    <a href="#servicios" class="text-gray-300 hover:text-gold-500 transition font-medium">Servicios</a>
+                </nav>
+                <div>
+                    <button onclick="scrollToServices()" class="bg-gold-500 hover:bg-gold-600 text-dark-900 font-semibold px-6 py-2.5 rounded-full transition duration-300 shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+                        Reservar Cita
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="inicio" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex items-center min-h-[80vh]">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-br from-dark-900 via-dark-800 to-dark-900"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-gold-500 font-medium tracking-[0.2em] uppercase text-sm mb-4 block">Experiencia Premium</span>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-white mb-6 leading-tight">
+                CLUB BARBER <span class="italic text-gold-500">A/W</span>
+            </h1>
+            <p class="mt-4 text-xl text-gray-400 max-w-2xl mx-auto mb-10 font-light">
+                Más que un corte de pelo, un ritual. Precisión, estilo y relajación en un entorno exclusivo diseñado para ti.
+            </p>
+            <button onclick="scrollToServices()" class="inline-flex items-center gap-2 border-2 border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-dark-900 px-8 py-4 rounded-full text-lg font-semibold transition duration-300">
+                Ver Catálogo y Reservar <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <section id="servicios" class="py-20 bg-dark-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif font-bold text-white mb-4">Nuestros Servicios</h2>
+                <div class="w-20 h-1 bg-gold-500 mx-auto mb-4"></div>
+                <p class="text-gray-400">Selecciona los servicios que deseas para calcular tu reserva.</p>
+            </div>
+
+            <!-- Dynamic Services Grid injected by JS -->
+            <div id="services-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                <!-- Services will be rendered here -->
+            </div>
+        </div>
+    </section>
+
+    <div id="floating-cart" class="fixed bottom-8 right-8 z-40 hidden modal-enter">
+        <button onclick="openBookingModal()" class="bg-gold-500 text-dark-900 px-6 py-4 rounded-full font-bold shadow-[0_10px_25px_rgba(212,175,55,0.4)] hover:bg-gold-400 transition flex items-center gap-3">
+            <div class="relative">
+                <i class="fa-solid fa-basket-shopping text-xl"></i>
+                <span id="cart-badge" class="absolute -top-3 -right-3 bg-white text-dark-900 text-xs w-5 h-5 flex items-center justify-center rounded-full font-bold">0</span>
+            </div>
+            <span id="cart-total-floating">0€</span>
+            <span class="border-l border-dark-900/20 pl-3 ml-1">Reservar</span>
+        </button>
+    </div>
+
+    <div id="booking-modal" class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-dark-800 w-full max-w-md rounded-2xl shadow-2xl border border-dark-700 overflow-hidden flex flex-col max-h-[90vh]">
+            
+            <!-- Header Modal -->
+            <div class="p-6 border-b border-dark-700 flex justify-between items-center bg-dark-900">
+                <h3 class="text-xl font-serif text-white font-bold" id="modal-title">Tu Reserva</h3>
+                <button onclick="closeBookingModal()" class="text-gray-400 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto custom-scrollbar">
+                
+                <!-- STEP 1: Summary -->
+                <div id="step-1" class="block">
+                    <p class="text-gray-400 mb-4 text-sm">Paso 1 de 3: Confirmación de servicios</p>
+                    <div id="cart-items" class="space-y-3 mb-6">
+                        <!-- JS inyecta items aquí -->
+                    </div>
+                    <div class="border-t border-dark-700 pt-4 mb-6">
+                        <div class="flex justify-between text-gray-400 mb-2">
+                            <span>Tiempo estimado:</span>
+                            <span id="modal-time" class="text-white font-medium">0 min</span>
+                        </div>
+                        <div class="flex justify-between text-lg font-bold">
+                            <span class="text-white">Total:</span>
+                            <span id="modal-total" class="text-gold-500 text-2xl">0€</span>
+                        </div>
+                    </div>
+                    <button onclick="goToStep(2)" class="w-full bg-gold-500 text-dark-900 py-3 rounded-lg font-bold hover:bg-gold-400 transition">
+                        Elegir Fecha y Hora <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <!-- STEP 2: Calendar & Time (Smart Demand) -->
+                <div id="step-2" class="hidden">
+                    <p class="text-gray-400 mb-4 text-sm">Paso 2 de 3: Disponibilidad</p>
+                    <div class="mb-4">
+                        <label class="block text-white mb-2 font-medium">Semana Actual</label>
+                        <div class="flex gap-2 overflow-x-auto pb-2 custom-scrollbar" id="date-selector">
+                            <!-- JS inyecta días -->
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-white mb-2 font-medium">Horas sugeridas (Análisis de demanda)</label>
+                        <p class="text-xs text-gray-400 mb-3">El sistema optimiza la agenda en tiempo real. Los horarios <span class="text-green-400">✨ Recomendados</span> tienen menos tiempo de espera en el local.</p>
+                        <div id="time-selector">
+                            <!-- JS inyecta horas agrupadas -->
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="goToStep(1)" class="w-1/3 bg-dark-700 text-white py-3 rounded-lg font-bold hover:bg-dark-600 transition">
+                            Volver
+                        </button>
+                        <button id="btn-to-step-3" onclick="goToStep(3)" class="w-2/3 bg-gold-500 text-dark-900 py-3 rounded-lg font-bold hover:bg-gold-400 transition opacity-50 cursor-not-allowed" disabled>
+                            Continuar <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: User Details (Frictionless) -->
+                <div id="step-3" class="hidden">
+                    <p class="text-gray-400 mb-4 text-sm">Paso 3 de 3: Confirmación Final</p>
+                    <p class="text-white mb-6 text-sm">Ya casi está. Solo necesitamos estos datos. <span class="text-gold-500 font-bold">Te enviaremos un WhatsApp de confirmación</span> a este número para tu cita del <span id="summary-datetime" class="font-bold text-white"></span>.</p>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-1">Nombre y Apellido</label>
+                            <input type="text" id="client-name" placeholder="Ej. Carlos Martínez" class="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-1">Teléfono (WhatsApp)</label>
+                            <input type="tel" id="client-phone" placeholder="Ej. +34 600 000 000" class="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition">
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button onclick="goToStep(2)" class="w-1/3 bg-dark-700 text-white py-3 rounded-lg font-bold hover:bg-dark-600 transition">
+                            Volver
+                        </button>
+                        <button onclick="submitBooking()" class="w-2/3 bg-gold-500 text-dark-900 py-3 rounded-lg font-bold hover:bg-gold-400 transition shadow-[0_0_15px_rgba(212,175,55,0.4)] flex justify-center items-center gap-2">
+                            <i class="fa-solid fa-check text-xl"></i> Confirmar Cita
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Success -->
+                <div id="step-4" class="hidden text-center py-8">
+                    <div class="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-check text-4xl text-green-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif text-white font-bold mb-2">¡Casi listo!</h3>
+                    <p class="text-gray-400 mb-6">Se ha abierto tu WhatsApp para confirmar la cita.</p>
+                    <div class="bg-dark-900 p-4 rounded-lg text-left mb-6 border border-dark-700 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1 h-full bg-green-500"></div>
+                        <p class="text-sm text-gray-300 mb-2"><i class="fa-brands fa-whatsapp text-green-500 mr-2"></i><strong>Paso Final</strong></p>
+                        <p class="text-xs text-gray-400">Solo tienes que darle a <strong>"Enviar"</strong> en el mensaje de WhatsApp que se acaba de abrir. Así nosotros recibimos tu cita y a ti se te queda guardado en tu chat como recordatorio.</p>
+                    </div>
+                    <div class="bg-dark-900 p-4 rounded-lg text-left mb-8 border border-dark-700">
+                        <p class="text-sm text-gray-400 mb-1">A nombre de: <span id="success-name" class="text-white font-medium"></span></p>
+                        <p class="text-sm text-gray-400 mb-1">Fecha: <span id="success-date" class="text-white font-medium"></span></p>
+                        <p class="text-sm text-gray-400">Total a pagar en local: <span id="success-total" class="text-gold-500 font-bold"></span></p>
+                    </div>
+                    <button onclick="finishAndReset()" class="w-full bg-dark-700 text-white py-3 rounded-lg font-bold hover:bg-dark-600 transition">
+                        Cerrar y volver al inicio
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark-900 border-t border-dark-800 py-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+            <div class="flex items-center gap-2 mb-4">
+                <i class="fa-solid fa-scissors text-gold-500 text-xl"></i>
+                <span class="font-serif text-xl font-bold tracking-wider text-white">CLUB BARBER <span class="text-gold-500">A/W</span></span>
+            </div>
+            <p class="text-gray-500 text-sm">© 2024 CLUB BARBER A/W. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA CATALOG ---
+        const servicesData = [
+            { id: 1, name: 'Corte normal', price: 10, time: 30, icon: 'fa-scissors', desc: 'Acabado clásico o degradado perfecto.' },
+            { id: 2, name: 'Corte para niños (6 años)', price: 8, time: 30, icon: 'fa-child', desc: 'Paciencia y el mejor estilo para los peques.' },
+            { id: 3, name: 'Corte + barba', price: 12, time: 45, icon: 'fa-user-tie', desc: 'Look completo. Perfilado a navaja.' },
+            { id: 4, name: 'Corte + barba + cejas', price: 14, time: 50, icon: 'fa-eye', desc: 'Atención al mínimo detalle facial.' },
+            { id: 5, name: 'Corte + limpieza de cara', price: 20, time: 60, icon: 'fa-spa', desc: 'Relajación, exfoliación y corte premium.' },
+            { id: 6, name: 'Mechas y corte', price: 35, time: 90, icon: 'fa-bolt', desc: 'Ilumina tu cabello con técnica profesional.' },
+            { id: 7, name: 'Alisador de pelo coco moca', price: 35, time: 60, icon: 'fa-wind', desc: 'Tratamiento anti-frizz y alisado duradero.' },
+            { id: 8, name: 'Tinte blanco', price: 50, time: 120, icon: 'fa-spray-can', desc: 'Decoloración extrema con cuidado capilar.' },
+            { id: 9, name: 'Tinte blanco + color fantasía', price: 60, time: 150, icon: 'fa-palette', desc: 'Creatividad total. El color que imagines.' },
+            { id: 10, name: 'CORTE VIP', price: 70, time: 90, icon: 'fa-crown', desc: 'La experiencia definitiva. Incluye todo, bebida y prioridad.' }
+        ];
+
+        // --- APP STATE ---
+        let cart = [];
+        let selectedDate = null;
+        let selectedTime = null;
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderServices();
+            generateDays();
+        });
+
+        function scrollToServices() {
+            document.getElementById('servicios').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- UI RENDERING ---
+        function renderServices() {
+            const container = document.getElementById('services-container');
+            container.innerHTML = servicesData.map(service => `
+                <div class="bg-dark-800 border border-dark-700 rounded-xl p-5 flex items-center justify-between card-hover group" id="card-${service.id}">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-dark-900 border border-dark-700 flex items-center justify-center text-gold-500 group-hover:bg-gold-500 group-hover:text-dark-900 transition">
+                            <i class="fa-solid ${service.icon} text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-bold text-lg">${service.name}</h4>
+                            <p class="text-gray-400 text-sm hidden sm:block">${service.desc}</p>
+                            <span class="text-xs text-gray-500"><i class="fa-regular fa-clock"></i> ~${service.time} min</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-gold-500 font-bold text-xl">${service.price}€</span>
+                        <button onclick="toggleService(${service.id})" id="btn-${service.id}" class="w-10 h-10 rounded-full bg-dark-700 text-white hover:bg-gold-500 hover:text-dark-900 flex items-center justify-center transition focus:outline-none">
+                            <i class="fa-solid fa-plus" id="icon-${service.id}"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- CART LOGIC ---
+        function toggleService(id) {
+            const service = servicesData.find(s => s.id === id);
+            const index = cart.findIndex(item => item.id === id);
+            
+            const btn = document.getElementById(`btn-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            const card = document.getElementById(`card-${id}`);
+
+            if (index > -1) {
+                // Remove
+                cart.splice(index, 1);
+                btn.classList.remove('bg-gold-500', 'text-dark-900');
+                btn.classList.add('bg-dark-700', 'text-white');
+                icon.classList.remove('fa-minus');
+                icon.classList.add('fa-plus');
+                card.classList.remove('border-gold-500', 'shadow-[0_0_15px_rgba(212,175,55,0.1)]');
+            } else {
+                // Add
+                cart.push(service);
+                btn.classList.remove('bg-dark-700', 'text-white');
+                btn.classList.add('bg-gold-500', 'text-dark-900');
+                icon.classList.remove('fa-plus');
+                icon.classList.add('fa-minus');
+                card.classList.add('border-gold-500', 'shadow-[0_0_15px_rgba(212,175,55,0.1)]');
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const floatingCart = document.getElementById('floating-cart');
+            const badge = document.getElementById('cart-badge');
+            const totalDisplay = document.getElementById('cart-total-floating');
+
+            if (cart.length > 0) {
+                floatingCart.classList.remove('hidden');
+                floatingCart.classList.add('flex');
+                badge.innerText = cart.length;
+                
+                const total = cart.reduce((sum, item) => sum + item.price, 0);
+                totalDisplay.innerText = `${total}€`;
+            } else {
+                floatingCart.classList.add('hidden');
+                floatingCart.classList.remove('flex');
+            }
+        }
+
+        // --- MODAL & FLOW LOGIC ---
+        function openBookingModal() {
+            if (cart.length === 0) return;
+            document.getElementById('booking-modal').classList.remove('hidden');
+            document.getElementById('booking-modal').classList.add('flex');
+            document.body.style.overflow = 'hidden'; // Prevent background scroll
+            
+            // Populate Step 1
+            const itemsContainer = document.getElementById('cart-items');
+            itemsContainer.innerHTML = cart.map(item => `
+                <div class="flex justify-between items-center bg-dark-900 p-3 rounded-lg border border-dark-700">
+                    <span class="text-white font-medium">${item.name}</span>
+                    <span class="text-gold-500 font-bold">${item.price}€</span>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            const time = cart.reduce((sum, item) => sum + item.time, 0);
+            
+            document.getElementById('modal-total').innerText = `${total}€`;
+            document.getElementById('modal-time').innerText = `${time} min`;
+
+            goToStep(1);
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+            document.getElementById('booking-modal').classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        function goToStep(step) {
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.add('hidden');
+            document.getElementById('step-4').classList.add('hidden');
+
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+            document.getElementById(`step-${step}`).classList.add('block', 'modal-enter');
+
+            if(step === 3) {
+                // Prepare summary string for step 3
+                document.getElementById('summary-datetime').innerText = `${selectedDate} a las ${selectedTime}`;
+            }
+        }
+
+        // --- SMART DEMAND CALENDAR LOGIC ---
+        function generateDays() {
+            const container = document.getElementById('date-selector');
+            const days = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+            let today = new Date();
+            let html = '';
+
+            for (let i = 0; i < 7; i++) {
+                let d = new Date(today);
+                d.setDate(today.getDate() + i);
+                
+                // Skip Sundays (assuming closed)
+                if(d.getDay() === 0) continue;
+
+                let dayName = i === 0 ? 'Hoy' : (i === 1 ? 'Mañana' : days[d.getDay()]);
+                let dateNum = d.getDate();
+                let fullDate = d.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
+
+                html += `
+                    <button onclick="selectDate('${fullDate}', this)" class="date-btn flex-shrink-0 w-20 bg-dark-900 border border-dark-700 rounded-lg p-2 text-center hover:border-gold-500 transition">
+                        <span class="block text-xs text-gray-400 mb-1">${dayName}</span>
+                        <span class="block text-xl font-bold text-white">${dateNum}</span>
+                    </button>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        function selectDate(dateStr, btnElement) {
+            selectedDate = dateStr;
+            selectedTime = null; // Reset time
+            document.getElementById('btn-to-step-3').disabled = true;
+            document.getElementById('btn-to-step-3').classList.add('opacity-50', 'cursor-not-allowed');
+
+            // UI Update dates
+            document.querySelectorAll('.date-btn').forEach(b => {
+                b.classList.remove('bg-gold-500', 'border-gold-500');
+                b.classList.add('bg-dark-900');
+                b.querySelector('span:last-child').classList.remove('text-dark-900');
+                b.querySelector('span:last-child').classList.add('text-white');
+                b.querySelector('span:first-child').classList.remove('text-dark-800');
+                b.querySelector('span:first-child').classList.add('text-gray-400');
+            });
+            
+            btnElement.classList.remove('bg-dark-900');
+            btnElement.classList.add('bg-gold-500', 'border-gold-500');
+            btnElement.querySelector('span:last-child').classList.remove('text-white');
+            btnElement.querySelector('span:last-child').classList.add('text-dark-900');
+            btnElement.querySelector('span:first-child').classList.remove('text-gray-400');
+            btnElement.querySelector('span:first-child').classList.add('text-dark-800');
+
+            generateTimeslots();
+        }
+
+        function generateTimeslots() {
+            // Simulated "Smart Demand": Analyzes queue and required time
+            const totalRequiredTime = cart.reduce((sum, item) => sum + item.time, 0);
+            const container = document.getElementById('time-selector');
+            
+            // Simulated database of timeslots with demand analysis (Cola/Frecuencia)
+            const allSlots = [
+                { time: '09:30', status: 'recommended', label: '✨ Recomendado' },
+                { time: '10:30', status: 'peak', label: '🔥 Alta demanda' },
+                { time: '11:00', status: 'full', label: 'Cola llena' },
+                { time: '12:00', status: 'recommended', label: '✨ Recomendado' },
+                { time: '16:00', status: 'peak', label: '🔥 Alta demanda' },
+                { time: '17:30', status: 'full', label: 'Cola llena' },
+                { time: '18:30', status: 'recommended', label: '✨ Recomendado' },
+                { time: '19:30', status: 'peak', label: '🔥 Alta demanda' }
+            ];
+
+            // Lógica: Filtra horas dependiendo de lo que tarde el servicio
+            let availableSlots = allSlots;
+            if (totalRequiredTime > 90) {
+                availableSlots = allSlots.filter(s => s.time === '09:30' || s.time === '16:00' || s.status === 'full');
+            } else if (totalRequiredTime > 45) {
+                availableSlots = allSlots.filter(s => s.status !== 'full' || s.time === '17:30'); 
+            }
+
+            let html = '<div class="grid grid-cols-2 gap-3">';
+            availableSlots.forEach(slot => {
+                if (slot.status === 'full') {
+                    html += `
+                        <button disabled class="bg-dark-900 border border-dark-700 text-gray-600 py-2 rounded-lg font-medium opacity-40 cursor-not-allowed flex flex-col items-center justify-center h-16">
+                            <span class="line-through">${slot.time}</span>
+                            <span class="text-[10px] text-red-500 mt-1">${slot.label}</span>
+                        </button>
+                    `;
+                } else {
+                    const statusColor = slot.status === 'peak' ? 'text-orange-400' : 'text-green-400';
+                    const borderColor = slot.status === 'peak' ? 'border-orange-500/30' : 'border-green-500/30';
+                    
+                    html += `
+                        <button onclick="selectTime('${slot.time}', this)" class="time-btn bg-dark-900 border ${borderColor} text-white py-2 rounded-lg font-medium hover:border-gold-500 transition flex flex-col items-center justify-center h-16 relative">
+                            <span>${slot.time}</span>
+                            <span class="text-[10px] ${statusColor} mt-1 status-label">${slot.label}</span>
+                        </button>
+                    `;
+                }
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function selectTime(timeStr, btnElement) {
+            selectedTime = timeStr;
+            
+            // Reset UI Update times
+            document.querySelectorAll('.time-btn').forEach(b => {
+                b.classList.remove('bg-gold-500', 'text-dark-900', 'shadow-[0_0_10px_rgba(212,175,55,0.4)]');
+                b.classList.add('bg-dark-900', 'text-white');
+                b.querySelectorAll('span').forEach(span => {
+                    span.classList.remove('text-dark-900', 'font-bold');
+                });
+            });
+            
+            btnElement.classList.remove('bg-dark-900', 'text-white');
+            btnElement.classList.add('bg-gold-500', 'text-dark-900', 'shadow-[0_0_10px_rgba(212,175,55,0.4)]');
+            btnElement.querySelectorAll('span').forEach(span => {
+                span.classList.add('text-dark-900', 'font-bold');
+            });
+
+            // Enable next button
+            const nextBtn = document.getElementById('btn-to-step-3');
+            nextBtn.disabled = false;
+            nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+
+        // --- BACKEND SIMULATION (Webhook / API) ---
+        function submitBooking() {
+            const name = document.getElementById('client-name').value;
+            const phone = document.getElementById('client-phone').value;
+
+            if(!name || !phone) {
+                // Feedback visual si faltan datos
+                const phoneInput = document.getElementById('client-phone');
+                phoneInput.classList.add('border-red-500');
+                setTimeout(() => phoneInput.classList.remove('border-red-500'), 2000);
+                return;
+            }
+
+            const btn = event.currentTarget;
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Abriendo WhatsApp...';
+            btn.disabled = true;
+            
+            // Preparar los datos de la cita
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            const serviceNames = cart.map(s => s.name).join(', ');
+            
+            // --- CONFIGURACIÓN DE TU TELÉFONO AQUÍ ---
+            const BARBER_PHONE = "34642797722"; // Tu número de empresa
+
+            // Mensaje que el cliente te enviará a ti (y le servirá de recordatorio en su chat)
+            const message = `¡Hola CLUB BARBER! Confirmo mi cita.%0A%0A` +
+                            `*Nombre:* ${name}%0A` +
+                            `*Teléfono:* ${phone}%0A` +
+                            `*Servicios:* ${serviceNames}%0A` +
+                            `*Fecha:* ${selectedDate} a las ${selectedTime}%0A` +
+                            `*Total en local:* ${total}€%0A%0A` +
+                            `¡Nos vemos pronto!`;
+
+            const whatsappUrl = `https://wa.me/${BARBER_PHONE}?text=${message}`;
+
+            // Simulamos el tiempo de carga y abrimos WhatsApp
+            setTimeout(() => {
+                // Mostrar pantalla de éxito en la web
+                document.getElementById('success-name').innerText = name;
+                document.getElementById('success-date').innerText = `${selectedDate} a las ${selectedTime}`;
+                document.getElementById('success-total').innerText = `${total}€`;
+
+                goToStep(4);
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+
+                // SOLUCIÓN PARA IPHONE: Usar redirección directa en lugar de window.open
+                window.location.href = whatsappUrl;
+            }, 1000);
+        }
+
+        function finishAndReset() {
+            // Reset everything
+            cart = [];
+            selectedDate = null;
+            selectedTime = null;
+            document.getElementById('client-name').value = '';
+            document.getElementById('client-phone').value = '';
+            
+            // Reset UI buttons
+            document.querySelectorAll('button[id^="btn-"]').forEach(btn => {
+                if(btn.id !== 'btn-to-step-3') {
+                    btn.classList.remove('bg-gold-500', 'text-dark-900');
+                    btn.classList.add('bg-dark-700', 'text-white');
+                }
+            });
+            document.querySelectorAll('i[id^="icon-"]').forEach(icon => {
+                icon.classList.remove('fa-minus');
+                icon.classList.add('fa-plus');
+            });
+            document.querySelectorAll('div[id^="card-"]').forEach(card => {
+                card.classList.remove('border-gold-500', 'shadow-[0_0_15px_rgba(212,175,55,0.1)]');
+            });
+
+            updateCartUI();
+            closeBookingModal();
+        }
+    </script>
+</body>
+</html>
